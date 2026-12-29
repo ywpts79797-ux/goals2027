@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>حِصن: الدراسة المالية</title>
+<meta name="claude:search" content="دراسة مالية لمنصة حِصن للمتابعة المنزلية لتسمم الحمل في السعودية. تعرض السوق والمنافسين بمصادرها، وفيها حاسبات تفاعلية للتكلفة والتوقعات ونقطة التعادل.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffffff;--card:#f3faf9;--ink:#142f3e;--mute:#52707c;--line:#cfe0de;--main:#0b6b68;--hot:#a82f55;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif}
+main{max-width:46rem;margin:auto;padding:1.5rem 1rem 4rem}
+h1,h2{font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:600;line-height:1.4}
+h1{font-size:2.6rem;margin:1rem 0 .3rem;color:var(--main)}
+h2{font-size:1.5rem;margin:2.8rem 0 .8rem;border-bottom:3px solid var(--main);padding-bottom:.3rem}
+h3{margin:1.4rem 0 .4rem;font-size:1.1rem}
+a{color:var(--main)}sup a{text-decoration:none;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.note{color:var(--mute);font-size:.9rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:right;vertical-align:top}
+.calc{background:var(--card);border:2px solid var(--main);border-radius:10px;padding:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.6rem}
+label{display:block;font-size:.85rem;color:var(--mute)}
+input{width:100%;box-sizing:border-box;font:inherit;padding:.3rem .5rem;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+.out{font-size:1.15rem;margin:.8rem 0 0}.out b{color:var(--main);font-size:1.5rem}
+.src{display:block;font-size:.82rem;color:var(--mute);margin-top:.2rem}.src a{font-weight:400;text-decoration:underline}.neg{color:var(--hot)}.fx{display:block;font-size:1.15rem;color:var(--ink)}
+li{margin-bottom:.4rem}
+</style>
+</head>
+<body><main>
+<h1>حِصن</h1>
+<p>الدراسة المالية لمنصة المتابعة المنزلية المبكرة لتسمم الحمل. ديسمبر 2026.</p>
+<p class="note">الأرقام المرقمة [1] لها مصدر في آخر الصفحة. أرقام الجداول المالية غير المرقمة «فرضيات تخطيطية»، وليست بيانات فعلية.</p>
+<nav><a href="#problem">المشكلة</a><a href="#market">السوق</a><a href="#comp">المنافسون</a><a href="#unit">التكلفة</a><a href="#plan">التوقعات</a><a href="#risk">التحقق</a><a href="#src">المصادر</a></nav>
+
+<h2 id="problem">المشكلة</h2>
+<div class="scroll"><table>
+<tr><th>4.8%</th><td>انتشار تسمم الحمل في السعودية حسب تحليل تجميعي (مجال الثقة 2.24% إلى 10%)، ويصل 9.52% في الدراسات المقطعية<sup><a href="#s1">[1]</a></sup></td></tr>
+<tr><th>27%</th><td>فقط من النساء في سن الإنجاب لديهن وعي بتسمم الحمل<sup><a href="#s1">[1]</a></sup></td></tr>
+<tr><th>5.5%</th><td>وفيات الأجنة بين المصابات في مركز واحد بالرياض (2019 إلى 2024)<sup><a href="#s2">[2]</a></sup></td></tr>
+</table></div>
+<h3>الحل</h3>
+<p>تطبيق يربط قياس الضغط بالبلوتوث، وقراءة شريط البول بالكاميرا، وسؤال الأم عن أعراض الخطر، ثم يرسل التنبيه للفريق الطبي.</p>
+
+<span class="src">المصدر: مقترح الفريق</span>
+<h2 id="market">حجم السوق</h2>
+<div class="calc">
+<div class="grid">
+<label>مواليد السعوديين سنوياً (2022)<sup><a href="#s3">[3]</a></sup><input id="births" type="number" value="417155"></label>
+<label>نسبة الانتشار %<sup><a href="#s1">[1]</a></sup><input id="prev" type="number" step="0.1" value="4.8"></label>
+<label>نسبة عالية الخطورة % (فرضية)<input id="risk_p" type="number" value="15"></label>
+</div>
+<p class="out">حالات تسمم الحمل المتوقعة: <b id="cases"></b></p>
+<p class="out">السوق المستهدف (عالية الخطورة): <b id="sam"></b></p>
+</div>
+<p class="note">عدد المواليد تقريب لعدد الأحمال، ولا يشمل غير السعوديين.</p>
+<span class="src">نسبة عالية الخطورة: فرضية الفريق. النتائج: حساب من الأرقام المعروضة.</span>
+
+<h2 id="comp">المنافسون والبدائل</h2>
+<div class="scroll"><table>
+<tr><th>الجهة</th><th>ما تقدمه</th></tr>
+<tr><td>Babyscripts (أمريكا)</td><td>متابعة ضغط الحامل عن بعد وتسجيل الأعراض<sup><a href="#s4">[4]</a></sup>، وتمويلها نحو 37 مليون دولار<sup><a href="#s5">[5]</a></sup></td></tr>
+<tr><td>Delfina</td><td>منصة رعاية حمل مع أجهزة ضغط متصلة<sup><a href="#s6">[6]</a></sup></td></tr>
+<tr><td>فحص sFlt-1/PlGF</td><td>تحليل دم للحوامل المنومات بارتفاع الضغط<sup><a href="#s6">[6]</a></sup></td></tr>
+<tr><td>مستشفى صحة الافتراضي</td><td>رعاية ومتابعة افتراضية وطنية، وهو شريك محتمل<sup><a href="#s7">[7]</a></sup></td></tr>
+</table></div>
+<p>ما نستهدف التميز به: قراءة شريط البول بالجوال، ومساعد صوتي باللهجة السعودية، والربط مع المنظومة الصحية المحلية.</p>
+<span class="src">المصدر: مقترح الفريق</span>
+
+<h2 id="unit">تكلفة المشتركة الواحدة</h2>
+<p class="note">المشتركة تعني حملاً واحداً. للمقارنة: أجهزة الضغط المنزلية العادية بنحو 150 إلى 330 ريالاً<sup><a href="#s8">[8]</a></sup>، وجهاز بلوتوث معروض بنحو 685 ريالاً<sup><a href="#s9">[9]</a></sup>. سعر 300 فرضية شراء بالجملة تحتاج عرض سعر.</p>
+<div class="calc">
+<div class="grid">
+<label>سعر الباقة<input id="price" type="number" value="900"></label>
+<label>جهاز الضغط<input class="v" type="number" value="300"></label>
+<label>شرائط البول<input class="v" type="number" value="60"></label>
+<label>بطاقة المعايرة والتوصيل<input class="v" type="number" value="30"></label>
+<label>متابعة تمريضية<input class="v" type="number" value="120"></label>
+<label>سحابة ومساعد صوتي<input class="v" type="number" value="30"></label>
+</div>
+<p class="out">التكلفة المتغيرة: <b id="var"></b> ريال</p>
+<p class="out">هامش المساهمة: <b id="margin"></b></p>
+</div>
+
+<span class="src">سعر الباقة وبنود التكلفة: فرضيات الفريق. المجموع والهامش: حساب منها.</span>
+<h2 id="plan">توقعات ثلاث سنوات ونقطة التعادل</h2>
+<div class="calc">
+<div class="grid">
+<label>مشتركات سنة 1<input class="u" type="number" value="500"></label>
+<label>مشتركات سنة 2<input class="u" type="number" value="3000"></label>
+<label>مشتركات سنة 3<input class="u" type="number" value="9000"></label>
+<label>تكاليف ثابتة سنة 1<input class="f" type="number" value="3000000"></label>
+<label>تكاليف ثابتة سنة 2<input class="f" type="number" value="3500000"></label>
+<label>تكاليف ثابتة سنة 3<input class="f" type="number" value="4200000"></label>
+<label>احتياطي التمويل %<input id="buf" type="number" value="20"></label>
+</div>
+<div class="scroll"><table id="tbl"></table></div>
+<p class="out">التمويل المطلوب: <b id="fund"></b> ريال</p>
+<p class="out">التعادل السنوي (بتكاليف سنة 3): <b id="be"></b></p>
+</div>
+<p class="note">تكاليف السنة الأولى المفترضة: فريق 1.8 مليون، تنظيم وتحقق سريري 0.7 مليون، تقنية ومصاريف 0.5 مليون. التوقعات لا تشمل الضرائب وتوقيت التحصيل.</p>
+<span class="src">المشتركات والتكاليف والاحتياطي: فرضيات الفريق. الإيراد والتمويل والتعادل: حساب منها.</span>
+
+<h3>متى تغطي الباقة تكلفتها على الجهة الدافعة؟</h3>
+<div class="calc">
+<label>تكلفة الحالة المتجنبة بالريال<input id="case" type="number" value="60000"></label>
+<p class="out">يلزم تجنب حالة واحدة لكل <b id="nnt"></b> مشتركة</p>
+</div>
+<p class="note">60 ألفاً تقدير طبيبة لرعاية الخديج في مقال صحفي، وليس دراسة ولا يخص تسمم الحمل وحده<sup><a href="#s10">[10]</a></sup>. هذه عتبة يجب إثباتها، وليست وفراً مثبتاً.</p>
+
+<h3>مصادر الإيراد المقترحة</h3>
+<ul><li>عقود التجمعات الصحية.</li><li>شراكات شركات التأمين.</li><li>بيع الشرائط وبطاقات المعايرة.</li><li>اشتراكات بوابة الأطباء.</li></ul>
+<span class="src">المصدر: مقترح الفريق</span>
+
+<h2 id="risk">التحقق والتنظيم</h2>
+<ul>
+<li>تجربة BUMP 1 على 2,441 حاملاً لم تجد أن قياس الضغط المنزلي مع المتابعة عن بعد يكشف ارتفاعه أبكر بشكل معنوي<sup><a href="#s11">[11]</a></sup>. لذلك نبدأ بمشروع تجريبي يقيس أثر المنصة كاملة قبل أي ادعاء.</li>
+<li>برمجيات الذكاء الاصطناعي الطبية تحتاج إذن تسويق من هيئة الغذاء والدواء وفق دليل MDS-G010<sup><a href="#s12">[12]</a></sup>.</li>
+</ul>
+
+<h2 id="src">المصادر</h2>
+<ol>
+<li id="s1"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12790343/" target="_blank" rel="noopener">Preeclampsia in Saudi Arabia: Systematic Review, Cureus 2025</a></li>
+<li id="s2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC13265009/" target="_blank" rel="noopener">Five-Year Retrospective Study, Saudi tertiary center</a></li>
+<li id="s3"><a href="https://unstats.un.org/unsd/demographic-social/products/vitstats/seratab3.pdf" target="_blank" rel="noopener">الأمم المتحدة: جدول المواليد الأحياء</a></li>
+<li id="s4"><a href="https://babyscripts.com/maternity-care-program" target="_blank" rel="noopener">Babyscripts: Maternity Care Program</a></li>
+<li id="s5"><a href="https://tracxn.com/d/trending-business-models/startups-in-pregnancy-monitoring-apps/__-BQ_ZHeM9jWQ67mbhAvwHRmM36Y8EQw4FI0ETRnwaUQ/companies" target="_blank" rel="noopener">Tracxn: Pregnancy Monitoring Apps</a></li>
+<li id="s6"><a href="https://www.healthywomen.org/tech-talk-hp/tools-to-predict-preeclampsia/looking-ahead" target="_blank" rel="noopener">HealthyWomen: أدوات التنبؤ بتسمم الحمل</a></li>
+<li id="s7"><a href="https://ihf-fih.org/news-insights/meet-the-innovators-i-to-i-innovation-hub-2026/" target="_blank" rel="noopener">International Hospital Federation: SEHA 2026</a></li>
+<li id="s8"><a href="https://www.kanbkam.com/sa/ar/omron-m2-basic-for-blood-pressure-B089G55X5L" target="_blank" rel="noopener">كان بكام: أسعار أومرون M2</a></li>
+<li id="s9"><a href="https://www.kanbkam.com/sa/ar/omron-platinum-blood-pressure-monitor-premium-upper-arm-cuff-digital-bluetooth-blood-pressure-machine-storesup-to-200-readings-for-two-users-100-readings-each-B07RX8WQ4K" target="_blank" rel="noopener">كان بكام: أومرون بلاتينوم بلوتوث</a></li>
+<li id="s10"><a href="https://www.arabnews.com/saudi-arabia/saudi-arabia-delivers-early-warning-on-preterm-births-1587341" target="_blank" rel="noopener">Arab News: الولادات المبكرة</a></li>
+<li id="s11"><a href="https://pubmed.ncbi.nlm.nih.gov/35503346/" target="_blank" rel="noopener">BUMP 1 Randomized Trial, JAMA 2022</a></li>
+<li id="s12"><a href="https://www.sfda.gov.sa/sites/default/files/2023-01/MDS-G010ML.pdf" target="_blank" rel="noopener">هيئة الغذاء والدواء: MDS-G010</a></li>
+</ol>
+</main>
+<script>
+const $=id=>document.getElementById(id),n=e=>Math.max(0,+e.value||0),all=c=>[...document.querySelectorAll('.'+c)].map(n),f=x=>Math.round(x).toLocaleString('en-US');
+function run(){
+const b=n($('births'));$('cases').textContent=f(b*n($('prev'))/100);$('sam').textContent=f(b*n($('risk_p'))/100);
+const p=n($('price')),v=all('v').reduce((a,c)=>a+c,0),m=p-v,u=all('u'),fx=all('f');
+$('var').textContent=f(v);
+$('margin').textContent=f(m)+' ريال'+(p?' ('+Math.round(m/p*100)+'%)':'');
+$('margin').className=m<0?'neg':'';
+let cum=0,low=0;const net=u.map((x,i)=>x*m-fx[i]);
+net.forEach(x=>{cum+=x;low=Math.min(low,cum)});
+const row=(t,a)=>'<tr><th>'+t+'</th>'+a.map(x=>'<td'+(x<0?' class="neg"':'')+'><bdi dir="ltr">'+f(x)+'</bdi></td>').join('')+'</tr>';
+$('tbl').innerHTML='<tr><th>ريال</th><th>سنة 1</th><th>سنة 2</th><th>سنة 3</th></tr>'+row('الإيراد',u.map(x=>x*p))+row('المتغيرة',u.map(x=>x*v))+row('الثابتة',fx)+row('الصافي',net);
+$('fund').textContent=f(-low*(1+n($('buf'))/100));
+$('be').textContent=m>0?f(Math.ceil(fx[2]/m))+' مشتركة':'لا يتحقق بهذا السعر';
+$('nnt').textContent=p?f(Math.floor(n($('case'))/p)):'0';
+}
+run();
+document.querySelectorAll('input').forEach(i=>{const b=document.createElement('b');b.className='fx';b.textContent=(+i.value).toLocaleString('en-US');i.replaceWith(b)});
+document.querySelectorAll('sup').forEach(s=>{const l=document.querySelector(s.firstElementChild.getAttribute('href')+' a'),d=document.createElement('span'),a=l.cloneNode(true);d.className='src';d.append('المصدر: ',a);const box=s.closest('td,li,p,label');s.remove();box.append(d)});
+</script>
+</body>
+</html>
