@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>سنتي ٢٠٢٧</title>
+<meta name="claude:search" content="متتبّع أهداف لسنة 2027 بالعربية. خطة شهرية بخطوات وعادات تُعلَّم عند إنجازها، مع نسبة تقدّم للسنة ولكل مجال وملاحظات لكل شهر. تصميم فاتح الألوان.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f5fd;--card:#fff;--ink:#2d2a4a;--soft:#6d6990;--line:#e6e3f5;--main:#6f62c4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Readex Pro',Tahoma,sans-serif;line-height:1.7}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+h1{font-size:2.3rem;margin:0}h2{font-size:1.25rem;margin:26px 0 2px}h3{font-size:.95rem;margin:18px 0 6px}
+p{margin:0;color:var(--soft)}
+.months{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.months button{font:inherit;color:var(--ink);border:2px solid var(--line);border-radius:40px 40px 14px 14px;height:74px;cursor:pointer;background:linear-gradient(to top,#d9d3fa var(--p),#fff var(--p))}
+.months button[aria-pressed=true]{border-color:var(--main);font-weight:700}
+.months small{display:block;color:var(--soft);font-weight:400}
+label{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-inline-start:6px solid var(--c);border-radius:12px;padding:11px 12px;margin-bottom:7px;cursor:pointer}
+input{width:20px;height:20px;margin:4px 0 0;flex:none;accent-color:var(--main)}
+input:checked+span{text-decoration:line-through;color:var(--soft)}
+.area{display:grid;grid-template-columns:7.5em 1fr 3em;align-items:center;gap:8px;font-size:.85rem}
+.bar{height:10px;background:#fff;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+textarea{width:100%;min-height:90px;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>سنتي ٢٠٢٧</h1>
+<p>خطوة كل شهر، وإنجاز يتراكم. أنجزتِ <b id="total">0%</b> من خطة السنة.</p>
+<h2>أهدافي باختصار</h2><div id="goals"></div>
+<h2>روتيني اليومي</h2>
+<h3>أيام الدراسة</h3><div id="day"></div>
+<h3>الويكند</h3><div id="end"></div>
+<h2>خطتي الشهرية</h2>
+<div class="months" id="months"></div>
+<h2 id="title"></h2><p id="theme"></p>
+<h3>خطوات هذا الشهر</h3><div id="steps"></div>
+<h3>عاداتي هذا الشهر (علّمي آخر الشهر إذا التزمتِ)</h3><div id="habits"></div>
+<h3>ملاحظاتي وإنجازاتي</h3><textarea id="note" aria-label="ملاحظات الشهر" placeholder="وش أنجزتِ؟ وش يحتاج تعديل؟"></textarea>
+<h2>تقدّمي في كل مجال</h2><div id="areas"></div>
+<p id="save" style="margin-top:16px;font-size:.8rem">علاماتك تنحفظ في هذا المتصفح على هذا الجهاز فقط.</p>
+</main>
+<script>
+const A={d:['ديني','#4fae8c'],t:['تقني ودراسي','#7b6fd6'],e:['الإنجليزية','#4f93c9'],h:['صحة','#e8906a'],c:['ثقافة وإبداع','#cf9f2e'],f:['أهلي','#d96c93'],r:['القيادة','#3fa7b5'],j:['المشاريع','#a5679f']};
+const M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const P=[
+['انطلاقة قوية','t:مذاكرة واجتياز «مقدمة في الذكاء الاصطناعي» بكاوست بتفوق','d:تحديد ورد قرآن يومي ثابت ووقته','h:ضبط وقت نوم واستيقاظ ثابت','f:جلسة أسبوعية مع أمي وأبوي بدون جوال'],
+['تأسيس','t:ترتيب GitHub وتحديث حسابي في لنكدإن','r:الفحص الطبي والتسجيل في مدرسة القيادة','e:اختبار تحديد مستوى تجريبي','c:تعلّم ٣ افتتاحيات في الشطرنج'],
+['بناء','t:تحديد ميزات «ستديوك» الأساسية للإطلاق','r:بدء دروس القيادة','e:نشر أول منشور إنجليزي على LinkedIn','h:إضافة تمارين مقاومة مرتين أسبوعياً'],
+['تقدّم','r:إكمال ساعات التدريب ومراجعة إشارات المرور','t:التسجيل في هاكاثون وتكوين فريق','e:قراءة ورقة بحثية وتلخيصها','c:أول فيديو قصير من تصويري وإخراجي'],
+['الرخصة','r:اختبار القيادة واستخراج الرخصة','t:اختبار «ستديوك» مع ٥ مستخدمين','c:حضور أول لقاء تقني في الرياض','f:مفاجأة أو هدية من صنع يدي لأمي وأبوي'],
+['منتصف السنة','t:مراجعة المعدل (٤٫٨١ فأعلى) ومراجعة الأهداف','e:بدء خطة STEP أو IELTS وحجز موعد','r:أول مشوار أسوقه مع أحد من أهلي','t:توثيق مشروع ثانٍ في معالجة اللغة العربية'],
+['صيف الإنجاز','t:تحسين «ستديوك» حسب ملاحظات المستخدمين','e:اختبارين تجريبيين كاملين','t:عرض خدمة مستقلة أولى مقابل أجر','c:تعلّم تكتيكات الشطرنج (التثبيت والشوكة)'],
+['إطلاق','t:إطلاق «ستديوك» للعموم','e:تدريب مكثف على نقاط ضعفي','f:طلعة أو سفرة صغيرة مع أمي وأبوي','c:حضور اللقاء التقني الثاني'],
+['اختبار ومستقبل','e:اجتياز STEP أو IELTS بدرجة عالية','t:كتابة خطة ما بعد الدبلوم (خيارين على الأقل)','t:المشاركة في هاكاثون','r:أوصّل أمي أو أبوي مشوار'],
+['ثقة','e:تقديم Pitch لـ«ستديوك» بالإنجليزية وتسجيله','t:التقديم على فرص تدريب أو عمل','c:حضور المؤتمر الثالث في الرياض','c:فيديو إبداعي يوثق رحلتي'],
+['حصاد','t:تحديث البورتفوليو بكل مشاريع السنة','t:متابعة هدف الفوز أو أول دخل مستقل','c:دورة شطرنج ودّية وتحليل مبارياتي','e:منشور إنجليزي عن تجربة «ستديوك»'],
+['ختام واحتفال','t:مراجعة السنة وكتابة أهداف ٢٠٢٨','t:إغلاق السنة بمعدل ٤٫٨١ فأعلى','f:رسالة امتنان لأمي وأبوي','c:تلخيص أهم أفكار ١٢ كتاب']];
+const H=['d:الصلاة في وقتها','d:ورد القرآن وأذكار الصباح والمساء','f:بر يومي: سؤال أو مساعدة أو جلسة','h:صفر غازيات','h:رياضة الحبل ٣ مرات أسبوعياً','h:نوم منتظم','c:قراءة كتاب وتلخيصه'];
+const X=[
+['t:أساسيات Python للبيانات (ضمن مذاكرة كاوست)','e:٢٠ مصطلح تقني جديد'],
+['t:أساسيات تعلم الآلة','e:محادثة قصيرة أسبوعياً','j:مشروع ١: تحليل بيانات بسيط ورفعه على GitHub ولنكدإن'],
+['t:تقييم النماذج وتجنب فرط التعلم','e:مشاهدة درس تقني بدون ترجمة عربية','j:مشروع ٢: نموذج تصنيف بسيط'],
+['t:أساسيات الشبكات العصبية','e:كتابة وصف مشروع بالإنجليزية','j:مشروع ٣: تصنيف مشاعر لنصوص عربية'],
+['t:أساسيات معالجة اللغات الطبيعية','e:تعريف بنفسي في دقيقة بالإنجليزية'],
+['t:النماذج اللغوية وكتابة الأوامر','e:قراءة مقال تقني أسبوعياً','j:مشروع ٤: مساعد دردشة بالعربي'],
+['t:البحث في المستندات (RAG)','e:تمرين استماع للاختبار','j:مشروع ٥: أسأل ملفاتك (RAG)'],
+['t:نشر النماذج كتطبيق أو API','e:شرح «ستديوك» بالإنجليزية'],
+['t:مراجعة أساسيات الذكاء الاصطناعي لمقابلات العمل','e:تدريب محادثة للمقابلات','j:مشروع ٦: نشر أحد مشاريعي برابط يجربه الناس'],
+['t:أساسيات الرؤية الحاسوبية','e:مقابلة تجريبية بالإنجليزية','j:تجهيز سيرة ذاتية عربي وإنجليزي'],
+['t:أدوات MLOps الأساسية','e:مقال قصير على لنكدإن','j:مشروع ٧: يجمع التصوير مع الرؤية الحاسوبية','j:التقديم على ٥ وظائف أو تدريب'],
+['t:مراجعة خفيفة لأهم ما تعلمت','e:مراجعة تقدمي في المحادثة','j:ترتيب أفضل ٣ مشاريع ومتابعة طلبات التوظيف']];
+P.forEach((p,i)=>p.push(...X[i]));
+H.push('e:إنجليزي ١٥ دقيقة، ٥ أيام بالأسبوع','t:ساعتين تعلم ذكاء اصطناعي بالأسبوع','h:المشي والوصول تدريجياً إلى ١٠ آلاف خطوة');
+let S={},ok=true;
+try{S=JSON.parse(localStorage.getItem('g27'))||{}}catch(e){ok=false}
+const now=new Date();let cur=now.getFullYear()===2027?now.getMonth():0;
+const $=id=>document.getElementById(id);
+const items=m=>[...P[m].slice(1).map((x,i)=>[m+'s'+i,x]),...H.map((x,i)=>[m+'h'+i,x])];
+const pct=l=>Math.round(l.filter(x=>S[x[0]]).length/(l.length||1)*100);
+function save(){try{localStorage.setItem('g27',JSON.stringify(S))}catch(e){ok=false}if(!ok)$('save').textContent='تنبيه: المتصفح ما يحفظ العلامات هنا.'}
+function row([k,x]){const[a,t]=x.split(/:(.*)/s);return `<label style="--c:${A[a][1]}"><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}><span>${t}</span></label>`}
+function stats(){const all=M.flatMap((_,m)=>items(m));$('total').textContent=pct(all)+'%';
+$('months').innerHTML=M.map((n,i)=>`<button data-m="${i}" aria-pressed="${i===cur}" style="--p:${pct(items(i))}%">${n}<small>${pct(items(i))}%</small></button>`).join('');
+$('areas').innerHTML=Object.entries(A).map(([k,[n,c]])=>{const p=pct(all.filter(x=>x[1][0]===k));return `<div class="area" style="--c:${c}"><span>${n}</span><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div>`}).join('')}
+function month(){$('title').textContent='خطة '+M[cur];$('theme').textContent='شعار الشهر: '+P[cur][0];
+const l=items(cur),n=P[cur].length-1;$('steps').innerHTML=l.slice(0,n).map(row).join('');$('habits').innerHTML=l.slice(n).map(row).join('');$('note').value=S['n'+cur]||''}
+$('months').onclick=e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.m;stats();month()}};
+document.onchange=e=>{const k=e.target.dataset.k;if(k){S[k]=e.target.checked;save();stats()}};
+$('note').oninput=e=>{S['n'+cur]=e.target.value;save()};
+$('goals').innerHTML=['d:أثبت على صلاتي ووردي','f:أقوّي علاقتي بأمي وأبوي','r:أطلع الرخصة وأسوق','t:أجتاز كاوست وأحافظ على معدلي','t:أطلق «ستديوك»','j:أبني مشاريعي وأتوظف','e:أتعلم الإنجليزي وأتكلمه بثقة','h:صحة أفضل بدون غازيات','c:أقرأ ١٢ كتاب وأبدع وأتطور بالشطرنج','t:أتعلم الذكاء الاصطناعي (AI)','h:جسم ممتاز وقوي','h:أمشي ١٠ آلاف خطوة باليوم'].map((x,i)=>row(['g'+i,x])).join('');
+const R=(id,l)=>$(id).innerHTML=l.map(([a,w,t])=>`<p style="background:#fff;color:var(--ink);border-inline-start:6px solid ${A[a][1]};border-radius:12px;padding:9px 12px;margin-bottom:6px"><b>${w}</b><br>${t}</p>`).join('');
+R('day',[['d','الفجر','صلاة وأذكار وورد قصير'],['e','في الطريق أو بين المحاضرات','إنجليزي ١٥ دقيقة، ومشي بين المحاضرات لجمع خطواتك'],['f','٨:٠٠ إلى ٩:١٥ مساءً','راحة وعشا وصلاة وسوالف مع أمي وأبوي'],['t','٩:١٥ إلى ٩:٤٥','مراجعة خفيفة أو واجب. إذا تعبانة تخطيها'],['c','١٠:٠٠ إلى ١٠:٣٠','قراءة وتجهيز بكرة'],['h','١٠:٣٠','نوم']]);
+R('end',[['d','الصبح','صلاة وورد، ثم حبل ومقاومة'],['t','ساعتين','تعلم AI ومشروع الشهر'],['r','العصر','قيادة أو تصوير أو شطرنج'],['f','المساء','وقت للأهل وراحة']]);
+stats();month();
+</script>
+</body>
+</html>
